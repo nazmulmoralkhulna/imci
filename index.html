@@ -1,1035 +1,1002 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>কমিউনিটি ক্লিনিক সেবাসমূহ</title>
-  <!-- Google Font: Hind Siliguri -->
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-soft: #e6f4f1;
-      --bg: #f4f7f6;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --banner-bg: #fef9e7;
-      --banner-border: #f5e6b3;
-      --banner-icon-bg: #fdecc8;
-      --banner-icon: #d97706;
-    }
-
-    * {
-      box-sizing: border-box;
-      font-family: 'Hind Siliguri', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px 14px 92px 14px;
-    }
-
-    /* Top App Bar */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .top-bar-left h1 {
-      margin: 0;
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.2;
-    }
-
-    .top-bar-left p {
-      margin: 3px 0 0 0;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 500;
-      line-height: 1.3;
-    }
-
-    .top-bar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .icon-circle-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid #d5e6e2;
-      background: #e9f3f1;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .icon-circle-btn:hover,
-    .icon-circle-btn:active {
-      background: #d7ebe7;
-      transform: scale(0.95);
-    }
-
-    /* Expandable Search Bar */
-    .search-wrap {
-      display: none;
-      margin-bottom: 12px;
-      animation: fadeDown 0.2s ease;
-    }
-
-    .search-wrap.open {
-      display: block;
-    }
-
-    .search-input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-input-box svg {
-      position: absolute;
-      left: 12px;
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 10px 38px 10px 38px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      background: #ffffff;
-      font-size: 0.94rem;
-      color: var(--text);
-      outline: none;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .search-input:focus {
-      border-color: var(--primary);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 10px;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.1rem;
-      cursor: pointer;
-      padding: 4px 6px;
-      display: none;
-    }
-
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Horizontal Scrollable Pill Filter Tabs */
-    .pill-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 2px 0 12px 0;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .pill-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .pill-btn {
-      flex-shrink: 0;
-      padding: 7px 16px;
-      border-radius: 999px;
-      border: 1px solid #d9e2e0;
-      background: #ffffff;
-      color: #334155;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .pill-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
-    }
-
-    /* Highlight Banner Card */
-    .banner-card {
-      background: var(--banner-bg);
-      border: 1px solid var(--banner-border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.06);
-    }
-
-    .banner-icon-wrap {
-      width: 46px;
-      height: 46px;
-      min-width: 46px;
-      border-radius: 14px;
-      background: var(--banner-icon-bg);
-      color: var(--banner-icon);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 4px;
-    }
-
-    .banner-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .banner-header-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 5px;
-    }
-
-    .banner-badge {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .banner-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.3;
-    }
-
-    .banner-desc {
-      margin: 0;
-      font-size: 0.84rem;
-      color: #475569;
-      line-height: 1.45;
-    }
-
-    .carousel-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin: 10px 0 16px 0;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #cbd5e1;
-      transition: all 0.2s ease;
-    }
-
-    .dot.active {
-      width: 20px;
-      background: var(--primary);
-    }
-
-    /* Section Headings with Vertical Teal Bar */
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin: 14px 0 10px 2px;
-    }
-
-    .section-bar {
-      width: 4px;
-      height: 18px;
-      border-radius: 4px;
-      background: var(--primary);
-      display: inline-block;
-    }
-
-    /* Service Grid */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (min-width: 520px) {
-      .services-grid.cols-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .service-card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 16px 10px 14px 10px;
-      border: 1px solid #edf2f0;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .service-card:hover {
-      border-color: #b7e2d9;
-      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.1);
-      transform: translateY(-2px);
-    }
-
-    .service-card:active {
-      transform: scale(0.97);
-    }
-
-    .service-icon-box {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: var(--primary-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.7rem;
-    }
-
-    .service-card-label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #1e293b;
-      line-height: 1.3;
-    }
-
-    .empty-state {
-      display: none;
-      text-align: center;
-      padding: 24px 12px;
-      color: var(--muted);
-      font-size: 0.92rem;
-      background: #ffffff;
-      border-radius: 16px;
-      border: 1px dashed #cbd5e1;
-      margin-top: 8px;
-    }
-
-    /* Footer */
-    .footer-credit {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #475569;
-    }
-
-    /* Fixed Bottom Navigation Bar */
-    .bottom-nav-wrap {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      padding: 8px 12px 10px 12px;
-      pointer-events: none;
-      z-index: 40;
-    }
-
-    .bottom-nav {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 720px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border: 1px solid #e2ebe8;
-      border-radius: 22px;
-      padding: 6px 8px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-    }
-
-    .nav-item {
-      border: none;
-      background: transparent;
-      border-radius: 16px;
-      padding: 7px 4px 6px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      color: #475569;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .nav-item.active {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-    }
-
-    /* Fullscreen In-App Viewer (iframe) */
-    .viewer-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #ffffff;
-      z-index: 100;
-      flex-direction: column;
-    }
-
-    .viewer-overlay.open {
-      display: flex;
-    }
-
-    .viewer-topbar {
-      background: var(--primary-soft);
-      border-bottom: 1px solid #b7e2d9;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .viewer-back-btn {
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .viewer-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      flex: 1;
-      text-align: center;
-      min-width: 120px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .viewer-ext-link {
-      background: #ffffff;
-      color: var(--primary-dark);
-      border: 1px solid #b7e2d9;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .viewer-body {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      background: #ffffff;
-    }
-
-    .viewer-loader {
-      position: absolute;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.95);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: var(--primary-dark);
-      font-weight: 600;
-      font-size: 0.92rem;
-      z-index: 2;
-    }
-
-    .spinner {
-      width: 34px;
-      height: 34px;
-      border: 3.5px solid #ccfbf1;
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .viewer-iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.48);
-      z-index: 120;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
-      animation: fadeDown 0.2s ease;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .modal-header h3 {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    .modal-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .modal-label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-
-    .modal-input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      outline: none;
-      margin-bottom: 14px;
-    }
-
-    .modal-input::placeholder {
-      color: #94a3b8;
-      font-style: italic;
-    }
-
-    .modal-input:focus {
-      border-color: var(--primary);
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #334155;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .info-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.9rem;
-      color: #334155;
-      line-height: 1.65;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMCI (২ মাস – ৫ বছর) মূল্যায়ন ও ডোজ ক্যালকুলেটর — ভাগবা কমিউনিটি ক্লিনিক</title>
+    <!-- Google Font: Hind Siliguri with offline fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-accent: #15803d;
+            --bg-body: #f0f7f4;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --red-bg: #fef2f2;
+            --red-border: #dc2626;
+            --red-text: #991b1b;
+            --yellow-bg: #fffbeb;
+            --yellow-border: #d97706;
+            --yellow-text: #92400e;
+            --green-bg: #f0fdf4;
+            --green-border: #16a34a;
+            --green-text: #166534;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Kalpurush', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding-bottom: 36px;
+        }
+
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, #0f766e 0%, #15803d 100%);
+            color: #ffffff;
+            padding: 16px 18px;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .header-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .header-title h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .header-title p {
+            font-size: 0.9rem;
+            color: #d1fae5;
+            margin-top: 2px;
+        }
+
+        .offline-pill {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1080px;
+            margin: 16px auto;
+            padding: 0 12px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 960px) {
+            .container {
+                grid-template-columns: 1.15fr 0.85fr;
+                align-items: start;
+            }
+        }
+
+        /* Card */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid #d1fae5;
+            box-shadow: 0 3px 14px rgba(15, 23, 42, 0.05);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            border-bottom: 2px solid #f0fdfa;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .step-badge {
+            background: #ccfbf1;
+            color: var(--primary-dark);
+            font-size: 0.78rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        /* Form Inputs */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 520px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.96rem;
+            background: #f8fafc;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+        }
+
+        .auto-hint {
+            font-size: 0.8rem;
+            color: var(--primary-dark);
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            padding: 6px 10px;
+            border-radius: 8px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        /* Checklist Items */
+        .section-block {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .section-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .sec-heading {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sec-heading.danger { color: #b91c1c; }
+
+        .check-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 12px;
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.94rem;
+            font-weight: 500;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .check-item:active {
+            transform: scale(0.99);
+        }
+
+        .check-item.checked-red {
+            background: var(--red-bg);
+            border-color: #fca5a5;
+            color: var(--red-text);
+            font-weight: 600;
+        }
+
+        .check-item.checked-yellow {
+            background: var(--yellow-bg);
+            border-color: #fcd34d;
+            color: var(--yellow-text);
+            font-weight: 600;
+        }
+
+        .check-item.checked-green {
+            background: var(--green-bg);
+            border-color: #86efac;
+            color: var(--green-text);
+            font-weight: 600;
+        }
+
+        .check-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        /* Classification Alert Box */
+        .alert-box {
+            border-radius: 12px;
+            padding: 14px;
+            border: 2px solid var(--green-border);
+            background: var(--green-bg);
+            color: var(--green-text);
+            margin-bottom: 14px;
+        }
+
+        .alert-box.red {
+            border-color: var(--red-border);
+            background: var(--red-bg);
+            color: var(--red-text);
+        }
+
+        .alert-box.yellow {
+            border-color: var(--yellow-border);
+            background: var(--yellow-bg);
+            color: var(--yellow-text);
+        }
+
+        .alert-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .referral-banner {
+            background: #dc2626;
+            color: #ffffff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            margin: 8px 0;
+            text-align: center;
+        }
+
+        .action-list {
+            padding-left: 18px;
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        .action-list li {
+            margin-bottom: 3px;
+        }
+
+        /* Dosage Table */
+        .dose-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .dose-table th,
+        .dose-table td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .dose-table th {
+            background: #0f766e;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .dose-table tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        .dose-val {
+            font-weight: 700;
+            color: #0f766e;
+        }
+
+        /* Action Buttons */
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        @media (min-width: 520px) {
+            .btn-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .btn {
+            padding: 13px 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            color: #ffffff;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn:active { transform: scale(0.98); }
+        .btn-print { background: #0f766e; }
+        .btn-wa { background: #16a34a; }
+        .btn-reset { background: #64748b; }
+
+        /* Footer Note */
+        .footer-note {
+            max-width: 1080px;
+            margin: 8px auto 0;
+            padding: 12px 16px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            color: #334155;
+            text-align: center;
+        }
+
+        /* Print-Only Summary Slip */
+        .print-slip {
+            display: none;
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-slip {
+                display: block !important;
+                border: 2px solid #0f766e;
+                padding: 18px;
+                border-radius: 8px;
+                color: #000000;
+            }
+            .ps-header {
+                text-align: center;
+                border-bottom: 2px solid #0f766e;
+                padding-bottom: 8px;
+                margin-bottom: 12px;
+            }
+            .ps-header h2 {
+                font-size: 1.3rem;
+                color: #0f766e;
+            }
+            .ps-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 12px;
+                font-size: 0.92rem;
+            }
+            .ps-table td, .ps-table th {
+                border: 1px solid #94a3b8;
+                padding: 6px 8px;
+                text-align: left;
+            }
+            .ps-table th {
+                background: #f1f5f9;
+                width: 30%;
+            }
+            .ps-alert {
+                border: 1.5px solid #0f172a;
+                padding: 10px;
+                margin-bottom: 12px;
+                border-radius: 6px;
+                font-size: 0.92rem;
+            }
+            .ps-sig {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 36px;
+                font-size: 0.9rem;
+            }
+            .ps-sig-box {
+                text-align: center;
+                border-top: 1px dashed #000000;
+                padding-top: 4px;
+                min-width: 220px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top App Bar -->
-    <header class="top-bar">
-      <div class="top-bar-left">
-        <h1>সেবাসমূহ</h1>
-        <p>কমিউনিটি ক্লিনিক স্বাস্থ্য সহায়তা ট্রাস্ট • স্বাস্থ্য সেবা বিভাগ</p>
-      </div>
-      <div class="top-bar-actions">
-        <button type="button" class="icon-circle-btn" onclick="toggleSearch()" aria-label="সেবা খুঁজুন" title="খুঁজুন">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </button>
-        <button type="button" class="icon-circle-btn" onclick="openSettingsModal()" aria-label="সেটিংস" title="সেটিংস">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-        </button>
-      </div>
+
+    <!-- Top Header -->
+    <header class="app-header no-print">
+        <div class="header-inner">
+            <div class="header-title">
+                <h1>ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা।</h1>
+                <p>IMCI (২ মাস – ৫ বছর) মূল্যায়ন ও ডোজ ক্যালকুলেটর</p>
+            </div>
+            <span class="offline-pill">১০০% অফলাইন</span>
+        </div>
     </header>
 
-    <!-- Toggleable Search Bar -->
-    <div class="search-wrap" id="searchWrap">
-      <div class="search-input-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="text" id="searchInput" class="search-input" placeholder="সেবার নাম লিখে খুঁজুন..." oninput="filterServices()" />
-        <button type="button" id="searchClear" class="search-clear" onclick="clearSearch()" aria-label="মুছুন">×</button>
-      </div>
-    </div>
+    <!-- Main App Content -->
+    <main class="container no-print">
+        <!-- Left Column: Inputs & Checklist -->
+        <div>
+            <!-- Patient Info Card -->
+            <section class="card">
+                <div class="card-title">
+                    <span>১. শিশুর প্রাথমিক তথ্য</span>
+                    <span class="step-badge">ধাপ ১</span>
+                </div>
 
-    <!-- Horizontal Scrollable Pill Filter Tabs -->
-    <nav class="pill-tabs" aria-label="সেবার ধরন">
-      <button type="button" class="pill-btn active" onclick="setFilter('সবগুলো', this)">সবগুলো</button>
-      <button type="button" class="pill-btn" onclick="setFilter('ক্যালকুলেটর', this)">ক্যালকুলেটর</button>
-      <button type="button" class="pill-btn" onclick="setFilter('ওষুধ ও স্টক', this)">ওষুধ ও স্টক</button>
-      <button type="button" class="pill-btn" onclick="setFilter('নির্দেশিকা', this)">নির্দেশিকা</button>
-    </nav>
+                <div class="form-group">
+                    <label for="childName">শিশুর নাম</label>
+                    <input type="text" id="childName" placeholder="শিশুর পূর্ণ নাম লিখুন" oninput="evaluateIMCI()">
+                </div>
 
-    <!-- Highlight Banner Card -->
-    <section class="banner-card" aria-label="পরিচিতি ব্যানার">
-      <div class="banner-icon-wrap">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m3 11 18-5v12L3 14v-3z"></path>
-          <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
-        </svg>
-      </div>
-      <div class="banner-content">
-        <div class="banner-header-row">
-          <span class="banner-badge">স্মার্ট ক্লিনিক সেবা</span>
-          <span class="banner-title" id="bannerClinicTitle">কমিউনিটি ক্লিনিকের সব ডিজিটাল সেবা এক জায়গায়</span>
-        </div>
-        <p class="banner-desc">ইন্টারনেট বা অফলাইনে সহজেই শিশু পুষ্টি, গর্ভবতী সেবা, মেডিসিন নির্দেশিকা ও স্টক পরিচালনা করুন।</p>
-      </div>
-    </section>
-    <div class="carousel-dots" aria-hidden="true">
-      <span class="dot active"></span>
-      <span class="dot"></span>
-    </div>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label for="ageMonths">বয়স (মাস: ২ – ৫৯)</label>
+                        <input type="number" id="ageMonths" min="2" max="59" placeholder="যেমন: ১৮" oninput="evaluateIMCI()">
+                    </div>
+                    <div class="form-group">
+                        <label for="weightKg">ওজন (কেজি)</label>
+                        <input type="number" id="weightKg" step="0.1" min="2" max="30" placeholder="যেমন: 8.5" oninput="evaluateIMCI()">
+                    </div>
+                    <div class="form-group">
+                        <label for="heightCm">উচ্চতা (সে.মি.)</label>
+                        <input type="number" id="heightCm" step="0.1" min="40" max="130" placeholder="যেমন: 75" oninput="evaluateIMCI()">
+                    </div>
+                </div>
 
-    <!-- Section 1: Main Services -->
-    <section id="mainServicesSection">
-      <h2 class="section-title"><span class="section-bar"></span>প্রধান সেবাসমূহ</h2>
-      <div class="services-grid" id="mainServicesGrid">
-        <!-- App 1 -->
-        <div
-          class="service-card js-service"
-          data-title="মেডিসিন নির্দেশিকা"
-          data-cats="নির্দেশিকা,ওষুধ ও স্টক"
-          onclick="openViewer('মেডিসিন নির্দেশিকা', 'https://nazmulmoralkhulna.github.io/CC-Medicine-Guide/')"
-        >
-          <div class="service-icon-box">💊</div>
-          <div class="service-card-label">মেডিসিন নির্দেশিকা</div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="tempF">তাপমাত্রা (°F, ঐচ্ছিক)</label>
+                        <input type="number" id="tempF" step="0.1" placeholder="যেমন: 100.4" oninput="evaluateIMCI()">
+                    </div>
+                    <div class="form-group">
+                        <label for="respRate">শ্বাস-প্রশ্বাসের হার (প্রতি মিনিটে)</label>
+                        <input type="number" id="respRate" placeholder="যেমন: 45" oninput="evaluateIMCI()">
+                    </div>
+                </div>
+
+                <div id="autoBreathHint" class="auto-hint"></div>
+            </section>
+
+            <!-- Step-by-Step IMCI Checklist -->
+            <section class="card">
+                <div class="card-title">
+                    <span>২. IMCI মূল্যায়ন চেকলিস্ট</span>
+                    <span class="step-badge">ধাপ ২</span>
+                </div>
+
+                <!-- ক) সাধারণ বিপজ্জনক চিহ্ন -->
+                <div class="section-block">
+                    <div class="sec-heading danger">ক) সাধারণ বিপজ্জনক চিহ্ন (General Danger Signs)</div>
+                    <div class="check-list">
+                        <label class="check-item" data-level="red">
+                            <input type="checkbox" class="imci-chk danger-chk" value="খেতে বা পান করতে অক্ষম" onchange="evaluateIMCI()">
+                            <span>খেতে বা পান করতে অক্ষম</span>
+                        </label>
+                        <label class="check-item" data-level="red">
+                            <input type="checkbox" class="imci-chk danger-chk" value="সবকিছু বমি করে দেয়" onchange="evaluateIMCI()">
+                            <span>সবকিছু বমি করে দেয়</span>
+                        </label>
+                        <label class="check-item" data-level="red">
+                            <input type="checkbox" class="imci-chk danger-chk" value="খিঁচুনি (Convulsions) হয়েছে বা হচ্ছে" onchange="evaluateIMCI()">
+                            <span>খিঁচুনি (Convulsions) হয়েছে বা হচ্ছে</span>
+                        </label>
+                        <label class="check-item" data-level="red">
+                            <input type="checkbox" class="imci-chk danger-chk" value="অজ্ঞান বা অতিরিক্ত নিস্তেজ (Lethargic/Unconscious)" onchange="evaluateIMCI()">
+                            <span>অজ্ঞান বা অতিরিক্ত নিস্তেজ (Lethargic/Unconscious)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- খ) কাশি বা শ্বাসকষ্ট -->
+                <div class="section-block">
+                    <div class="sec-heading">খ) কাশি বা শ্বাসকষ্ট (Cough or Difficult Breathing)</div>
+                    <div class="check-list">
+                        <label class="check-item" data-level="red">
+                            <input type="checkbox" class="imci-chk" id="chkChestIndraw" value="বুকের নিচের অংশ দেবে যায় (Chest indrawing)" onchange="evaluateIMCI()">
+                            <span>বুকের নিচের অংশ দেবে যায় (Chest indrawing)</span>
+                        </label>
+                        <label class="check-item" data-level="red">
+                            <input type="checkbox" class="imci-chk" id="chkStridor" value="ঘুমন্ত অবস্থায় স্ট্রাইডর (Stridor)" onchange="evaluateIMCI()">
+                            <span>ঘুমন্ত অবস্থায় স্ট্রাইডর (Stridor)</span>
+                        </label>
+                        <label class="check-item" data-level="yellow">
+                            <input type="checkbox" class="imci-chk" id="chkFastBreath" value="দ্রুত শ্বাস-প্রশ্বাস (২–১১ মাস ≥৫০/মি., ১২–৫৯ মাস ≥৪০/মি.)" onchange="evaluateIMCI()">
+                            <span>দ্রুত শ্বাস-প্রশ্বাস (২–১১ মাস ≥৫০/মিনিট, ১২–৫৯ মাস ≥৪০/মিনিট)</span>
+                        </label>
+                        <label class="check-item" data-level="green">
+                            <input type="checkbox" class="imci-chk" id="chkCoughOnly" value="শুধু কাশি" onchange="evaluateIMCI()">
+                            <span>শুধু কাশি</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- গ) ডায়রিয়া -->
+                <div class="section-block">
+                    <div class="sec-heading">গ) ডায়রিয়া (Diarrhoea)</div>
+                    <div class="check-list">
+                        <label class="check-item" data-level="red">
+                            <input type="checkbox" class="imci-chk" id="chkSevereDehyd" value="তীব্র পানিশূন্যতা (Severe Dehydration)" onchange="evaluateIMCI()">
+                            <span>তীব্র পানিশূন্যতা (অতিরিক্ত নিস্তেজ/চোখ ডেবে যাওয়া/চামড়া খুব ধীরে ফিরে আসে)</span>
+                        </label>
+                        <label class="check-item" data-level="yellow">
+                            <input type="checkbox" class="imci-chk" id="chkMildDehyd" value="কিছুটা পানিশূন্যতা (Some Dehydration)" onchange="evaluateIMCI()">
+                            <span>কিছুটা পানিশূন্যতা (অস্থির/খুব তৃষ্ণার্ত/চামড়া ধীরে ফিরে আসে)</span>
+                        </label>
+                        <label class="check-item" data-level="yellow">
+                            <input type="checkbox" class="imci-chk" id="chkDysentery" value="পায়খানার সাথে রক্ত যাওয়া (Dysentery)" onchange="evaluateIMCI()">
+                            <span>পায়খানার সাথে রক্ত যাওয়া (রক্ত আমাশয় / Dysentery)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ঘ) জ্বর -->
+                <div class="section-block">
+                    <div class="sec-heading">ঘ) জ্বর (Fever)</div>
+                    <div class="check-list">
+                        <label class="check-item" data-level="red">
+                            <input type="checkbox" class="imci-chk" id="chkStiffNeck" value="ঘাড় শক্ত হয়ে যাওয়া (Stiff neck)" onchange="evaluateIMCI()">
+                            <span>ঘাড় শক্ত হয়ে যাওয়া (Stiff neck)</span>
+                        </label>
+                        <label class="check-item" data-level="red">
+                            <input type="checkbox" class="imci-chk" id="chkFeverDanger" value="সাধারণ বিপজ্জনক চিহ্নসহ জ্বর" onchange="evaluateIMCI()">
+                            <span>যেকোনো সাধারণ বিপজ্জনক চিহ্নসহ জ্বর</span>
+                        </label>
+                        <label class="check-item" data-level="green">
+                            <input type="checkbox" class="imci-chk" id="chkFeverOnly" value="শুধু জ্বর" onchange="evaluateIMCI()">
+                            <span>শুধু জ্বর</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
         </div>
 
-        <!-- App 2 -->
-        <div
-          class="service-card js-service"
-          data-title="EDD ও ANC ক্যালকুলেটর"
-          data-cats="ক্যালকুলেটর"
-          onclick="openViewer('EDD ও ANC ক্যালকুলেটর', 'https://nazmulmoralkhulna.github.io/EDD-Calculator/')"
-        >
-          <div class="service-icon-box">🤰</div>
-          <div class="service-card-label">EDD ও ANC ক্যালকুলেটর</div>
-        </div>
+        <!-- Right Column: Live Classification & Dosage Estimator -->
+        <div>
+            <!-- Live Classification Card -->
+            <section class="card">
+                <div class="card-title">
+                    <span>৩. তাৎক্ষণিক শ্রেণিবিন্যাস ও করণীয়</span>
+                    <span class="step-badge">লাইভ ফলাফল</span>
+                </div>
 
-        <!-- App 3 -->
-        <div
-          class="service-card js-service"
-          data-title="শিশু পুষ্টি (GMP)"
-          data-cats="ক্যালকুলেটর"
-          onclick="openViewer('শিশু পুষ্টি (GMP)', 'https://nazmulmoralkhulna.github.io/GMP-Calculator/')"
-        >
-          <div class="service-icon-box">👶</div>
-          <div class="service-card-label">শিশু পুষ্টি (GMP)</div>
-        </div>
+                <div id="resultBox" class="alert-box">
+                    <div class="alert-title" id="resultTitle">সবুজ সংকেত: বাসায় সাধারণ পরিচর্যা</div>
+                    <div id="referralBanner" class="referral-banner" style="display: none;">
+                        রেফার্ডঃ উপজেলা স্বাস্থ্য কমপ্লেক্স, কয়রা, খুলনা।
+                    </div>
+                    <div id="resultSummary" style="font-size: 0.92rem; margin-bottom: 4px;">
+                        কোনো বিপজ্জনক চিহ্ন বা নিউমোনিয়া/পানিশূন্যতার লক্ষণ নির্বাচন করা হয়নি।
+                    </div>
+                    <ul id="actionList" class="action-list">
+                        <li>বাসায় পর্যাপ্ত তরল খাবার ও মায়ের বুকের দুধ চালিয়ে যান।</li>
+                        <li>বিপজ্জনক চিহ্ন দেখা দিলে দ্রুত ক্লিনিক বা হাসপাতালে আনুন।</li>
+                    </ul>
+                </div>
+            </section>
 
-        <!-- App 4 -->
-        <div
-          class="service-card js-service"
-          data-title="মেডিসিন স্টক লেজার"
-          data-cats="ওষুধ ও স্টক"
-          onclick="openViewer('মেডিসিন স্টক লেজার', 'https://nazmulmoralkhulna.github.io/CC-Medicine-Stock/')"
-        >
-          <div class="service-icon-box">📦</div>
-          <div class="service-card-label">মেডিসিন স্টক লেজার</div>
-        </div>
-      </div>
-      <div class="empty-state" id="emptyState">কোনো সেবা খুঁজে পাওয়া যায়নি।</div>
-    </section>
+            <!-- Medicine Dosage Estimator -->
+            <section class="card">
+                <div class="card-title">
+                    <span>৪. ওষুধের আনুমানিক ডোজ গাইড</span>
+                    <span class="step-badge" id="doseBadge">ওজন ও বয়স দিন</span>
+                </div>
 
-    <!-- Section 2: Quick Support & Info -->
-    <section id="quickSupportSection">
-      <h2 class="section-title"><span class="section-bar"></span>দ্রুত সহায়তা ও তথ্য</h2>
-      <div class="services-grid cols-3">
-        <div class="service-card" onclick="openSettingsModal()">
-          <div class="service-icon-box">🏥</div>
-          <div class="service-card-label">ক্লিনিকের নাম পরিবর্তন</div>
-        </div>
-        <div class="service-card" onclick="openInfoModal()">
-          <div class="service-icon-box">📋</div>
-          <div class="service-card-label">নির্দেশনা ও MMS তথ্য</div>
-        </div>
-        <div class="service-card" onclick="openCreditModal()">
-          <div class="service-icon-box">👤</div>
-          <div class="service-card-label">প্রস্তুতকারক</div>
-        </div>
-      </div>
-    </section>
+                <table class="dose-table">
+                    <thead>
+                        <tr>
+                            <th>ওষুধের নাম</th>
+                            <th>আনুমানিক মাত্রা (রেফারেন্স গাইড)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>প্যারাসিটামল সিরাপ</strong><br><small>(Paracetamol 120mg/5ml)</small></td>
+                            <td id="dosePara" class="dose-val">বয়স/ওজন লিখুন</td>
+                        </tr>
+                        <tr>
+                            <td><strong>জিঙ্ক ট্যাবলেট/সিরাপ</strong><br><small>(ডায়রিয়ার জন্য ১০ দিন)</small></td>
+                            <td id="doseZinc" class="dose-val">বয়স লিখুন</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ওরস্যালাইন (ORS)</strong><br><small>(ডায়রিয়ার জন্য)</small></td>
+                            <td id="doseOrs" class="dose-val">বয়স/ওজন লিখুন</td>
+                        </tr>
+                        <tr>
+                            <td><strong>স্যালবিউটামল সিরাপ</strong><br><small>(Salbutamol 2mg/5ml)</small></td>
+                            <td id="doseSalb" class="dose-val">বয়স/ওজন লিখুন</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ক্লোরোফেনারিমিন সিরাপ</strong><br><small>(Chlorpheniramine 2mg/5ml)</small></td>
+                            <td id="doseChlor" class="dose-val">বয়স লিখুন</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
 
-    <!-- Footer Credit -->
-    <footer class="footer-credit">
-      প্রস্তুতকারকঃ নাজমূল মোড়ল, কয়রা, খুলনা।
+            <!-- Action Buttons -->
+            <section class="card">
+                <div class="btn-grid">
+                    <button type="button" class="btn btn-print" onclick="window.print()">প্রিন্ট / স্লিপ তৈরি করুন</button>
+                    <button type="button" class="btn btn-wa" onclick="shareWhatsApp()">WhatsApp-এ শেয়ার করুন</button>
+                    <button type="button" class="btn btn-reset" onclick="resetForm()">নতুন ফরম (রিসেট)</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="footer-note no-print">
+        <strong>বিঃদ্রঃ</strong> এটি কমিউনিটি ক্লিনিকে প্রাথমিক মূল্যায়নের সহায়ক ডিজিটাল গাইড। চূড়ান্ত চিকিৎসার জন্য জাতীয় IMCI প্রোটোকল অনুসরণ করুন।
     </footer>
-  </div>
 
-  <!-- Fixed Bottom Navigation Bar -->
-  <div class="bottom-nav-wrap">
-    <nav class="bottom-nav" aria-label="নিচের নেভিগেশন">
-      <button type="button" class="nav-item" id="navHome" onclick="handleBottomNav('home')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1V9.5z"></path>
-        </svg>
-        <span>হোম</span>
-      </button>
-      <button type="button" class="nav-item active" id="navServices" onclick="handleBottomNav('services')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-        </svg>
-        <span>সেবাসমূহ</span>
-      </button>
-      <button type="button" class="nav-item" id="navInfo" onclick="handleBottomNav('info')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"></circle>
-          <line x1="12" y1="8" x2="12" y2="8.01"></line>
-          <line x1="12" y1="12" x2="12" y2="16"></line>
-        </svg>
-        <span>তথ্য</span>
-      </button>
-      <button type="button" class="nav-item" id="navSettings" onclick="handleBottomNav('settings')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-        <span>সেটিংস</span>
-      </button>
-    </nav>
-  </div>
+    <!-- Print-Only Clean Referral Slip -->
+    <section class="print-slip" id="printSlip">
+        <div class="ps-header">
+            <h2>ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা।</h2>
+            <p style="font-size: 1rem; font-weight: 600;">IMCI মূল্যায়ন ও রেফারেল স্লিপ (২ মাস – ৫ বছর)</p>
+            <p style="font-size: 0.85rem; margin-top: 2px;">তারিখ: <span id="psDate">-</span></p>
+        </div>
 
-  <!-- Full-Screen In-App Viewer (iframe) -->
-  <div class="viewer-overlay" id="viewerOverlay" role="dialog" aria-modal="true" aria-label="অ্যাপ ভিউয়ার">
-    <div class="viewer-topbar">
-      <button type="button" class="viewer-back-btn" onclick="closeViewer()">← সেবাসমূহে ফিরুন</button>
-      <div class="viewer-title" id="viewerTitle">—</div>
-      <a href="#" id="viewerExtLink" target="_blank" rel="noopener noreferrer" class="viewer-ext-link">নতুন ট্যাবে খুলুন ↗</a>
-    </div>
-    <div class="viewer-body">
-      <div class="viewer-loader" id="viewerLoader">
-        <div class="spinner"></div>
-        <div>লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
-      </div>
-      <iframe id="viewerIframe" class="viewer-iframe" title="কমিউনিটি ক্লিনিক অ্যাপ" allow="clipboard-write"></iframe>
-    </div>
-  </div>
+        <table class="ps-table">
+            <tr>
+                <th>শিশুর নাম</th>
+                <td id="psName">-</td>
+            </tr>
+            <tr>
+                <th>বয়স, ওজন ও উচ্চতা</th>
+                <td><span id="psAge">-</span> মাস / <span id="psWeight">-</span> কেজি / <span id="psHeight">-</span> সে.মি.</td>
+            </tr>
+            <tr>
+                <th>তাপমাত্রা ও শ্বাস-প্রশ্বাস</th>
+                <td><span id="psTemp">-</span> °F | শ্বাস: <span id="psResp">-</span> /মিনিট</td>
+            </tr>
+            <tr>
+                <th>শনাক্তকৃত লক্ষণসমূহ</th>
+                <td id="psSymptoms">কোনো লক্ষণ নির্বাচন করা হয়নি</td>
+            </tr>
+        </table>
 
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>ক্লিনিকের নাম সেটিংস</h3>
-        <button type="button" class="modal-close" onclick="closeModal('settingsModal')" aria-label="বন্ধ করুন">×</button>
-      </div>
-      <label class="modal-label" for="clinicNameInput">আপনার কমিউনিটি ক্লিনিকের নাম লিখুন:</label>
-      <input
-        type="text"
-        id="clinicNameInput"
-        class="modal-input"
-        placeholder="যেমন: ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা"
-      />
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" onclick="closeModal('settingsModal')">বাতিল</button>
-        <button type="button" class="btn-primary" onclick="saveClinicName()">সংরক্ষণ করুন</button>
-      </div>
-    </div>
-  </div>
+        <div class="ps-alert">
+            <div style="font-weight: 700; font-size: 1.02rem;" id="psClassTitle">-</div>
+            <div id="psReferral" style="font-weight: 700; margin-top: 4px; display: none;">
+                রেফার্ডঃ উপজেলা স্বাস্থ্য কমপ্লেক্স, কয়রা, খুলনা।
+            </div>
+            <ul id="psActions" style="padding-left: 18px; margin-top: 6px;"></ul>
+        </div>
 
-  <!-- Info & MMS Modal -->
-  <div class="modal-backdrop" id="infoModal" onclick="if(event.target===this) closeModal('infoModal')">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>নির্দেশনা ও MMS তথ্য</h3>
-        <button type="button" class="modal-close" onclick="closeModal('infoModal')" aria-label="বন্ধ করুন">×</button>
-      </div>
-      <ul class="info-list">
-        <li>গর্ভবতী মায়েদের নিয়মিত ৪টি চেকআপ (ANC) সম্পন্ন করার পরামর্শ দিন।</li>
-        <li><strong>MMS ট্যাবলেট</strong> প্রতিদিন ১টি ভরা পেটে (রাতে হলে ভালো) খান।</li>
-        <li>MMS এবং ক্যালসিয়াম ট্যাবলেট একই সাথে না খেয়ে কমপক্ষে <strong>২ ঘণ্টার বিরতি</strong> দিন।</li>
-        <li>MMS-এর সাথে আলাদা করে আয়রন-ফলিক এসিড (IFA) খাওয়ার প্রয়োজন নেই।</li>
-        <li>কোনো বিপদ চিহ্ন দেখা দিলে দ্রুত উপজেলা স্বাস্থ্য কমপ্লেক্সে রেফার করুন।</li>
-      </ul>
-      <div class="modal-actions" style="margin-top: 14px;">
-        <button type="button" class="btn-primary" onclick="closeModal('infoModal')">ঠিক আছে</button>
-      </div>
-    </div>
-  </div>
+        <table class="ps-table">
+            <thead>
+                <tr>
+                    <th style="width: 45%;">ওষুধের নাম (আনুমানিক গাইড)</th>
+                    <th>মাত্রা</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>প্যারাসিটামল সিরাপ (120mg/5ml)</td><td id="psPara">-</td></tr>
+                <tr><td>জিঙ্ক (ডায়রিয়ার জন্য ১০ দিন)</td><td id="psZinc">-</td></tr>
+                <tr><td>ওরস্যালাইন (ORS)</td><td id="psOrs">-</td></tr>
+                <tr><td>স্যালবিউটামল সিরাপ (2mg/5ml)</td><td id="psSalb">-</td></tr>
+                <tr><td>ক্লোরোফেনারিমিন সিরাপ (2mg/5ml)</td><td id="psChlor">-</td></tr>
+            </tbody>
+        </table>
 
-  <!-- Credit Modal -->
-  <div class="modal-backdrop" id="creditModal" onclick="if(event.target===this) closeModal('creditModal')">
-    <div class="modal-card" style="text-align: center;">
-      <div class="modal-header">
-        <h3>প্রস্তুতকারক</h3>
-        <button type="button" class="modal-close" onclick="closeModal('creditModal')" aria-label="বন্ধ করুন">×</button>
-      </div>
-      <p style="font-size: 1.05rem; font-weight: 700; color: #0f766e; margin: 8px 0 4px 0;">
-        প্রস্তুতকারকঃ নাজমূল মোড়ল, কয়রা, খুলনা।
-      </p>
-      <p style="font-size: 0.88rem; color: #64748b; margin: 0 0 14px 0;">
-        কমিউনিটি ক্লিনিক স্বাস্থ্য সহায়তা ট্রাস্ট • স্বাস্থ্য সেবা বিভাগ
-      </p>
-      <div class="modal-actions" style="justify-content: center;">
-        <button type="button" class="btn-primary" onclick="closeModal('creditModal')">বন্ধ করুন</button>
-      </div>
-    </div>
-  </div>
+        <div class="ps-sig">
+            <div class="ps-sig-box">গ্রহণকারী অফিসার (স্বাক্ষর ও সিল)</div>
+            <div class="ps-sig-box">
+                <strong>প্রেরণকারীঃ</strong><br>
+                নাজমূল মোড়ল, সিএইচসিপি, ভাগবা কমিউনিটি ক্লিনিক
+            </div>
+        </div>
+    </section>
 
-  <script>
-    const CLINIC_STORAGE_KEY = 'cc_services_clinic_name';
-    const DEFAULT_BANNER_TITLE = 'কমিউনিটি ক্লিনিকের সব ডিজিটাল সেবা এক জায়গায়';
-    let currentCategory = 'সবগুলো';
+    <script>
+        const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        const toBn = (s) => String(s).replace(/\d/g, d => bnDigits[d]);
 
-    // Load saved clinic name
-    function loadClinicName() {
-      try {
-        const saved = localStorage.getItem(CLINIC_STORAGE_KEY);
-        const bannerTitle = document.getElementById('bannerClinicTitle');
-        const input = document.getElementById('clinicNameInput');
-        if (saved && saved.trim()) {
-          bannerTitle.textContent = saved.trim();
-          input.value = saved.trim();
-        } else {
-          bannerTitle.textContent = DEFAULT_BANNER_TITLE;
-          input.value = '';
+        function formatTodayBn() {
+            const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+            const now = new Date();
+            return `${toBn(now.getDate())} ${months[now.getMonth()]} ${toBn(now.getFullYear())}`;
         }
-      } catch (e) {}
-    }
 
-    function saveClinicName() {
-      const val = document.getElementById('clinicNameInput').value.trim();
-      try {
-        if (val) {
-          localStorage.setItem(CLINIC_STORAGE_KEY, val);
-        } else {
-          localStorage.removeItem(CLINIC_STORAGE_KEY);
+        function updateCheckboxStyles() {
+            document.querySelectorAll('.check-item').forEach(label => {
+                const cb = label.querySelector('input[type="checkbox"]');
+                const lvl = label.getAttribute('data-level');
+                label.classList.remove('checked-red', 'checked-yellow', 'checked-green');
+                if (cb && cb.checked) {
+                    if (lvl === 'red') label.classList.add('checked-red');
+                    else if (lvl === 'yellow') label.classList.add('checked-yellow');
+                    else if (lvl === 'green') label.classList.add('checked-green');
+                }
+            });
         }
-      } catch (e) {}
-      loadClinicName();
-      closeModal('settingsModal');
-    }
 
-    // Search toggle & filtering
-    function toggleSearch() {
-      const wrap = document.getElementById('searchWrap');
-      wrap.classList.toggle('open');
-      if (wrap.classList.contains('open')) {
-        document.getElementById('searchInput').focus();
-      } else {
-        clearSearch();
-      }
-    }
+        function calculateDosages(age, weight) {
+            const badge = document.getElementById('doseBadge');
+            let para = 'বয়স/ওজন লিখুন';
+            let zinc = 'বয়স লিখুন';
+            let ors = 'বয়স/ওজন লিখুন';
+            let salb = 'বয়স/ওজন লিখুন';
+            let chlor = 'বয়স লিখুন';
 
-    function clearSearch() {
-      const input = document.getElementById('searchInput');
-      input.value = '';
-      document.getElementById('searchClear').style.display = 'none';
-      filterServices();
-    }
+            if (!isNaN(weight) && weight > 0) {
+                badge.textContent = `ওজন: ${toBn(weight)} কেজি`;
+                // Paracetamol 120mg/5ml: ~10-15mg/kg/dose every 6 hrs => weight * 0.5 ml
+                const paraMl = Math.min(10, Math.max(1.5, Math.round((weight * 0.5) * 2) / 2));
+                para = `${toBn(paraMl)} মি.লি. প্রতি ৬ ঘণ্টা পর পর (জ্বর ১০১°F বা বেশি হলে)`;
+            } else {
+                badge.textContent = 'ওজন ও বয়স দিন';
+            }
 
-    function setFilter(category, btnEl) {
-      currentCategory = category;
-      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      filterServices();
-    }
+            if (!isNaN(age) && age >= 2) {
+                if (age < 6) {
+                    zinc = '১০ মি.গ্রা. (১/২ ট্যাবলেট) দিনে ১ বার (১০ দিন)';
+                    ors = 'প্রতিবার পাতলা পায়খানার পর ৫০–১০০ মি.লি.';
+                } else {
+                    zinc = '২০ মি.গ্রা. (১টি ট্যাবলেট) দিনে ১ বার (১০ দিন)';
+                    ors = 'প্রতিবার পাতলা পায়খানার পর ১০০–২০০ মি.লি.';
+                }
 
-    function filterServices() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      document.getElementById('searchClear').style.display = q ? 'block' : 'none';
+                // Salbutamol 2mg/5ml reference dose
+                if (age < 24) {
+                    salb = 'চিকিৎসকের পরামর্শ অনুযায়ী (হুইজিং থাকলে ওজন অনুযায়ী ০.২৫ মি.লি./কেজি)';
+                } else {
+                    salb = '২.৫ মি.লি. দিনে ৩ বার (শ্বাসকষ্ট/হুইজিং থাকলে)';
+                }
 
-      const cards = document.querySelectorAll('.js-service');
-      let visibleCount = 0;
+                // Chlorpheniramine 2mg/5ml reference dose
+                if (age < 12) {
+                    chlor = '১ বছরের নিচে চিকিৎসকের পরামর্শ ছাড়া দেবেন না';
+                } else if (age < 24) {
+                    chlor = '২.৫ মি.লি. (১ মি.গ্রা.) দিনে ২ বার (প্রয়োজনে)';
+                } else {
+                    chlor = '২.৫ মি.লি. (১ মি.গ্রা.) প্রতি ৬–৮ ঘণ্টা পর পর (প্রয়োজনে)';
+                }
+            }
 
-      cards.forEach(card => {
-        const title = (card.getAttribute('data-title') || '').toLowerCase();
-        const cats = (card.getAttribute('data-cats') || '').split(',');
-        const matchCat = currentCategory === 'সবগুলো' || cats.includes(currentCategory);
-        const matchQuery = !q || title.includes(q);
-        const show = matchCat && matchQuery;
-        card.style.display = show ? 'flex' : 'none';
-        if (show) visibleCount++;
-      });
+            document.getElementById('dosePara').textContent = para;
+            document.getElementById('doseZinc').textContent = zinc;
+            document.getElementById('doseOrs').textContent = ors;
+            document.getElementById('doseSalb').textContent = salb;
+            document.getElementById('doseChlor').textContent = chlor;
 
-      document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
-    }
+            document.getElementById('psPara').textContent = para;
+            document.getElementById('psZinc').textContent = zinc;
+            document.getElementById('psOrs').textContent = ors;
+            document.getElementById('psSalb').textContent = salb;
+            document.getElementById('psChlor').textContent = chlor;
+        }
 
-    // Full-screen iframe viewer
-    const viewerOverlay = document.getElementById('viewerOverlay');
-    const viewerIframe = document.getElementById('viewerIframe');
-    const viewerLoader = document.getElementById('viewerLoader');
+        function evaluateIMCI() {
+            const nameEl = document.getElementById('childName');
+            const name = nameEl ? nameEl.value.trim() : '';
+            const age = parseFloat(document.getElementById('ageMonths').value);
+            const weight = parseFloat(document.getElementById('weightKg').value);
+            const height = parseFloat(document.getElementById('heightCm').value);
+            const temp = parseFloat(document.getElementById('tempF').value);
+            const resp = parseFloat(document.getElementById('respRate').value);
 
-    function openViewer(title, url) {
-      document.getElementById('viewerTitle').textContent = title;
-      document.getElementById('viewerExtLink').href = url;
-      viewerLoader.style.display = 'flex';
-      viewerOverlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      viewerIframe.src = url;
-    }
+            // Auto-check fast breathing based on age & respiratory rate
+            const hint = document.getElementById('autoBreathHint');
+            const chkFast = document.getElementById('chkFastBreath');
+            if (!isNaN(age) && !isNaN(resp) && age >= 2 && age <= 59 && resp > 0) {
+                const limit = age <= 11 ? 50 : 40;
+                hint.style.display = 'block';
+                if (resp >= limit) {
+                    chkFast.checked = true;
+                    hint.textContent = `অটো-চেক: বয়স ${toBn(age)} মাস, শ্বাস ${toBn(resp)}/মিনিট (সীমা ≥${toBn(limit)}) → দ্রুত শ্বাস-প্রশ্বাস শনাক্ত হয়েছে!`;
+                    hint.style.color = '#92400e';
+                    hint.style.background = '#fffbeb';
+                    hint.style.borderColor = '#fcd34d';
+                } else {
+                    hint.textContent = `অটো-চেক: বয়স ${toBn(age)} মাস, শ্বাস ${toBn(resp)}/মিনিট (সীমা ≥${toBn(limit)}) → স্বাভাবিক শ্বাস-প্রশ্বাস।`;
+                    hint.style.color = '#166534';
+                    hint.style.background = '#f0fdf4';
+                    hint.style.borderColor = '#86efac';
+                }
+            } else {
+                hint.style.display = 'none';
+            }
 
-    function closeViewer() {
-      viewerOverlay.classList.remove('open');
-      document.body.style.overflow = '';
-      viewerIframe.src = 'about:blank';
-      viewerLoader.style.display = 'none';
-    }
+            updateCheckboxStyles();
+            calculateDosages(age, weight);
 
-    viewerIframe.addEventListener('load', () => {
-      if (viewerIframe.src && viewerIframe.src !== 'about:blank') {
-        viewerLoader.style.display = 'none';
-      }
-    });
+            // Collect checked signs
+            const redChecked = [];
+            const yellowChecked = [];
+            const greenChecked = [];
+            document.querySelectorAll('.check-item').forEach(label => {
+                const cb = label.querySelector('input[type="checkbox"]');
+                if (cb && cb.checked) {
+                    const lvl = label.getAttribute('data-level');
+                    if (lvl === 'red') redChecked.push(cb.value);
+                    else if (lvl === 'yellow') yellowChecked.push(cb.value);
+                    else greenChecked.push(cb.value);
+                }
+            });
 
-    // Modals
-    function openSettingsModal() {
-      loadClinicName();
-      document.getElementById('settingsModal').classList.add('open');
-    }
+            const box = document.getElementById('resultBox');
+            const title = document.getElementById('resultTitle');
+            const refBanner = document.getElementById('referralBanner');
+            const summary = document.getElementById('resultSummary');
+            const actionList = document.getElementById('actionList');
 
-    function openInfoModal() {
-      document.getElementById('infoModal').classList.add('open');
-    }
+            let actions = [];
+            let classText = '';
+            let isRed = false;
 
-    function openCreditModal() {
-      document.getElementById('creditModal').classList.add('open');
-    }
+            if (redChecked.length > 0) {
+                isRed = true;
+                box.className = 'alert-box red';
+                classText = 'লাল সংকেত: জরুরি রেফারেল প্রয়োজন!';
+                refBanner.style.display = 'block';
+                summary.textContent = `শনাক্তকৃত বিপজ্জনক চিহ্ন: ${redChecked.join(', ')}।`;
+                actions = [
+                    'বিলম্ব না করে জরুরি ভিত্তিতে উপজেলা স্বাস্থ্য কমপ্লেক্সে রেফার করুন।',
+                    'রেফারের আগে শিশুকে গরম রাখুন ও শ্বাস-প্রশ্বাসের পথ পরিষ্কার রাখুন।',
+                    'সম্ভব হলে প্রথম ডোজ অ্যান্টিবায়োটিক ও রক্তের শর্করা কম হওয়া রোধে মায়ের বুকের দুধ বা চিনির পানি দিন।'
+                ];
+            } else if (yellowChecked.length > 0) {
+                box.className = 'alert-box yellow';
+                classText = 'হলুদ সংকেত: অ্যান্টিবায়োটিক / চিকিৎসা ও ফলো-আপ';
+                refBanner.style.display = 'none';
+                summary.textContent = `শনাক্তকৃত লক্ষণ: ${yellowChecked.join(', ')}।`;
+                if (document.getElementById('chkFastBreath')?.checked) {
+                    actions.push('নিউমোনিয়ার জন্য জাতীয় প্রোটোকল অনুযায়ী উপযুক্ত অ্যান্টিবায়োটিক ৫ দিন দিন।');
+                }
+                if (document.getElementById('chkMildDehyd')?.checked) {
+                    actions.push('প্ল্যান-বি (Plan B) অনুযায়ী ওরস্যালাইন (ORS) ও ১০ দিন জিঙ্ক দিন।');
+                }
+                if (document.getElementById('chkDysentery')?.checked) {
+                    actions.push('রক্ত আমাশয়ের (Dysentery) জন্য জাতীয় প্রোটোকল অনুযায়ী চিকিৎসা ও ফলো-আপ নিশ্চিত করুন।');
+                }
+                actions.push('২ দিন পর অবশ্যই ফলো-আপের জন্য আবার আসতে বলুন।');
+            } else {
+                box.className = 'alert-box';
+                classText = 'সবুজ সংকেত: বাসায় সাধারণ পরিচর্যা';
+                refBanner.style.display = 'none';
+                summary.textContent = greenChecked.length > 0
+                    ? `শনাক্তকৃত লক্ষণ: ${greenChecked.join(', ')}।`
+                    : 'কোনো বিপজ্জনক চিহ্ন, নিউমোনিয়া বা পানিশূন্যতার লক্ষণ পাওয়া যায়নি।';
+                actions = [
+                    'সর্দি-কাশির জন্য বাসায় নিরাপদ পরিচর্যা ও মায়ের বুকের দুধ চালিয়ে যান।',
+                    'ডায়রিয়া থাকলে প্ল্যান-এ (Plan A) অনুযায়ী প্রতিবার পায়খানার পর ORS ও ১০ দিন জিঙ্ক দিন।',
+                    'বিপজ্জনক চিহ্ন দেখা দিলে দ্রুত ক্লিনিক বা হাসপাতালে নিয়ে আসুন।'
+                ];
+            }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+            title.textContent = classText;
+            actionList.innerHTML = actions.map(a => `<li>${a}</li>`).join('');
 
-    // Bottom Navigation
-    function handleBottomNav(tab) {
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-      if (tab === 'home') {
-        document.getElementById('navHome').classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (tab === 'services') {
-        document.getElementById('navServices').classList.add('active');
-        document.getElementById('mainServicesSection').scrollIntoView({ behavior: 'smooth' });
-      } else if (tab === 'info') {
-        document.getElementById('navInfo').classList.add('active');
-        openInfoModal();
-      } else if (tab === 'settings') {
-        document.getElementById('navSettings').classList.add('active');
-        openSettingsModal();
-      }
-    }
+            // Sync Print Slip
+            document.getElementById('psDate').textContent = formatTodayBn();
+            document.getElementById('psName').textContent = name || '-';
+            document.getElementById('psAge').textContent = !isNaN(age) ? toBn(age) : '-';
+            document.getElementById('psWeight').textContent = !isNaN(weight) ? toBn(weight) : '-';
+            document.getElementById('psHeight').textContent = !isNaN(height) ? toBn(height) : '-';
+            document.getElementById('psTemp').textContent = !isNaN(temp) ? toBn(temp) : '-';
+            document.getElementById('psResp').textContent = !isNaN(resp) ? toBn(resp) : '-';
+            const allSigns = [...redChecked, ...yellowChecked, ...greenChecked];
+            document.getElementById('psSymptoms').textContent = allSigns.length ? allSigns.join(', ') : 'কোনো লক্ষণ নির্বাচন করা হয়নি';
+            document.getElementById('psClassTitle').textContent = classText;
+            document.getElementById('psReferral').style.display = isRed ? 'block' : 'none';
+            document.getElementById('psActions').innerHTML = actions.map(a => `<li>${a}</li>`).join('');
+        }
 
-    // Initialize
-    loadClinicName();
-  </script>
+        function shareWhatsApp() {
+            const name = document.getElementById('childName').value.trim() || '-';
+            const age = document.getElementById('ageMonths').value || '-';
+            const weight = document.getElementById('weightKg').value || '-';
+            const height = document.getElementById('heightCm').value || '-';
+            const classText = document.getElementById('resultTitle').textContent;
+            const summary = document.getElementById('resultSummary').textContent;
+            const isRed = document.getElementById('referralBanner').style.display !== 'none';
+
+            const msg = `*IMCI মূল্যায়ন রিপোর্ট — ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা*
+তারিখ: ${formatTodayBn()}
+শিশুর নাম: ${name}
+বয়স: ${age} মাস | ওজন: ${weight} কেজি | উচ্চতা: ${height} সে.মি.
+----------------
+শ্রেণিবিন্যাস: ${classText}
+${summary}
+${isRed ? 'রেফার্ডঃ উপজেলা স্বাস্থ্য কমপ্লেক্স, কয়রা, খুলনা।\n' : ''}----------------
+প্যারাসিটামল: ${document.getElementById('dosePara').textContent}
+জিঙ্ক: ${document.getElementById('doseZinc').textContent}
+ওরস্যালাইন: ${document.getElementById('doseOrs').textContent}
+স্যালবিউটামল: ${document.getElementById('doseSalb').textContent}
+ক্লোরোফেনারিমিন: ${document.getElementById('doseChlor').textContent}
+----------------
+প্রেরণকারীঃ নাজমূল মোড়ল, সিএইচসিপি, ভাগবা কমিউনিটি ক্লিনিক`;
+
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function resetForm() {
+            document.getElementById('childName').value = '';
+            document.getElementById('ageMonths').value = '';
+            document.getElementById('weightKg').value = '';
+            document.getElementById('heightCm').value = '';
+            document.getElementById('tempF').value = '';
+            document.getElementById('respRate').value = '';
+            document.querySelectorAll('.imci-chk').forEach(cb => cb.checked = false);
+            evaluateIMCI();
+        }
+
+        window.addEventListener('DOMContentLoaded', evaluateIMCI);
+    </script>
 </body>
 </html>
